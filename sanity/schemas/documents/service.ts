@@ -30,6 +30,13 @@ export const service = defineType({
         "Форматований текст: абзаци, підзаголовки, списки, жирний/курсив.",
     }),
     defineField({
+      name: "tagline",
+      title: "Коротка вигода (для картки на головній)",
+      type: "localeString",
+      description:
+        "Один короткий рядок з вигодою для клієнта — показується в компактній сітці послуг на головній сторінці замість повного опису.",
+    }),
+    defineField({
       name: "icon",
       title: "Іконка (lucide)",
       type: "string",

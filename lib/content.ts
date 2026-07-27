@@ -34,7 +34,7 @@ import {
   type Social,
 } from "@/sanity/lib/api";
 import type { Lang } from "@/sanity/env";
-import { textToBlocks, type Blocks } from "@/lib/portable";
+import { textToBlocks, blocksToPlainText, type Blocks } from "@/lib/portable";
 import type { Post } from "@/components/post-card";
 
 const messages = { uk, ru } as const;
@@ -220,31 +220,47 @@ export type ServiceContent = {
   href: string;
   title: string;
   description: Blocks;
+  tagline: string;
   image: string;
   icon: string;
 };
 
+/** A short one-line teaser when no explicit `tagline` is set: first sentence of the description. */
+function taglineFromDescription(blocks: Blocks): string {
+  const text = blocksToPlainText(blocks).split("\n")[0] ?? "";
+  const [firstSentence] = text.split(/(?<=[.!?])\s/);
+  return (firstSentence || text).slice(0, 90).trim();
+}
+
 export async function getServicesGridContent(
   lang: Lang
 ): Promise<ServiceContent[]> {
-  const fallback: ServiceContent[] = SERVICES.map((s) => ({
-    key: s.key,
-    href: s.href,
-    title: s.title,
-    description: textToBlocks(s.description),
-    image: s.image,
-    icon: s.icon,
-  }));
+  const fallback: ServiceContent[] = SERVICES.map((s) => {
+    const description = textToBlocks(s.description);
+    return {
+      key: s.key,
+      href: s.href,
+      title: s.title,
+      description,
+      tagline: taglineFromDescription(description),
+      image: s.image,
+      icon: s.icon,
+    };
+  });
   const data = await getServicesGrid();
   if (!data || data.length === 0) return fallback;
-  return data.map((s) => ({
-    key: s._id,
-    href: `/${s.slug}`,
-    title: pick(s.title, lang),
-    description: pickBlocks(s.description, lang),
-    image: imageUrl(s.image as never) || "/images/services/pult.jpg",
-    icon: s.icon || "MonitorCheck",
-  }));
+  return data.map((s) => {
+    const description = pickBlocks(s.description, lang);
+    return {
+      key: s._id,
+      href: `/${s.slug}`,
+      title: pick(s.title, lang),
+      description,
+      tagline: pick(s.tagline, lang) || taglineFromDescription(description),
+      image: imageUrl(s.image as never) || "/images/services/pult.jpg",
+      icon: s.icon || "MonitorCheck",
+    };
+  });
 }
 
 export type ServiceDetailContent = {

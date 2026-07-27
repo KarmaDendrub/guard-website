@@ -115,6 +115,7 @@ export type ServiceDoc = {
   inGrid?: boolean;
   title?: LocaleField;
   description?: LocaleBlockField;
+  tagline?: LocaleField;
   image?: Img;
 };
 

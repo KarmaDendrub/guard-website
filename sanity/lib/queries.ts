@@ -37,7 +37,7 @@ export const guaranteesQuery = groq`*[_type == "guaranteesSection"][0]{
 
 export const servicesGridQuery = groq`*[_type == "service" && inGrid == true] | order(order asc){
   _id, "slug": slug.current, icon,
-  title ${LOCALE}, description ${LOCALE},
+  title ${LOCALE}, description ${LOCALE}, tagline ${LOCALE},
   "image": image{ ..., "url": asset->url }
 }`;
 

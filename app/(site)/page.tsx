@@ -2,6 +2,7 @@ import { Hero } from "@/components/sections/hero";
 import { StatsSection } from "@/components/sections/stats";
 import { GuaranteesSection } from "@/components/sections/guarantees";
 import { AboutSection } from "@/components/sections/about";
+import { ServicesSection } from "@/components/sections/services";
 import { NewsSection } from "@/components/sections/news";
 import { InstallationsSection } from "@/components/sections/installations";
 import { ReviewsSection } from "@/components/sections/reviews";
@@ -20,6 +21,7 @@ export default async function HomePage() {
       <StatsSection items={stats} />
       <GuaranteesSection />
       <AboutSection />
+      <ServicesSection />
       <NewsSection />
       <InstallationsSection />
       <ReviewsSection />
