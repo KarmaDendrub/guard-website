@@ -6,6 +6,7 @@ import {
   heroQuery,
   aboutQuery,
   statsQuery,
+  guaranteesQuery,
   servicesGridQuery,
   allServicesQuery,
   serviceBySlugQuery,
@@ -96,6 +97,17 @@ export type Stat = {
   label?: LocaleField;
 };
 
+export type GuaranteeItem = {
+  icon?: string | null;
+  title?: LocaleField;
+  description?: LocaleField;
+};
+
+export type Guarantees = {
+  title?: LocaleField;
+  items?: GuaranteeItem[] | null;
+} | null;
+
 export type ServiceDoc = {
   _id: string;
   slug: string;
@@ -158,6 +170,7 @@ export const getSiteSettings = () => fetchSanity<SiteSettings>(siteSettingsQuery
 export const getHero = () => fetchSanity<Hero>(heroQuery);
 export const getAbout = () => fetchSanity<About>(aboutQuery);
 export const getStats = () => fetchSanity<Stat[]>(statsQuery);
+export const getGuarantees = () => fetchSanity<Guarantees>(guaranteesQuery);
 export const getServicesGrid = () => fetchSanity<ServiceDoc[]>(servicesGridQuery);
 export const getAllServices = () => fetchSanity<ServiceDoc[]>(allServicesQuery);
 export const getServiceBySlug = (slug: string) =>

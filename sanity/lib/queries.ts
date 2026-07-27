@@ -30,6 +30,11 @@ export const statsQuery = groq`*[_type == "statistic"] | order(order asc){
   _id, value, suffix, icon, label ${LOCALE}
 }`;
 
+export const guaranteesQuery = groq`*[_type == "guaranteesSection"][0]{
+  title ${LOCALE},
+  items[]{ icon, title ${LOCALE}, description ${LOCALE} }
+}`;
+
 export const servicesGridQuery = groq`*[_type == "service" && inGrid == true] | order(order asc){
   _id, "slug": slug.current, icon,
   title ${LOCALE}, description ${LOCALE},

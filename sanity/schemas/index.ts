@@ -11,6 +11,7 @@ import { social } from "./objects/social";
 import { siteSettings } from "./documents/siteSettings";
 import { heroSection } from "./documents/heroSection";
 import { aboutSection } from "./documents/aboutSection";
+import { guaranteesSection } from "./documents/guaranteesSection";
 import { statistic } from "./documents/statistic";
 import { service } from "./documents/service";
 import { photoGallery } from "./documents/photoGallery";
@@ -30,6 +31,7 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   siteSettings,
   heroSection,
   aboutSection,
+  guaranteesSection,
   statistic,
   service,
   photoGallery,

@@ -16,6 +16,7 @@ import { SERVICES, ALL_SERVICES } from "@/lib/services";
 import {
   getHero,
   getStats,
+  getGuarantees,
   getAbout,
   getServicesGrid,
   getServiceBySlug,
@@ -103,6 +104,86 @@ export async function getStatsContent(lang: Lang): Promise<StatContent[]> {
     label: pick(s.label, lang),
     icon: s.icon || "Car",
   }));
+}
+
+// ---- guarantees -------------------------------------------------------------
+
+export type GuaranteeContent = {
+  icon: string;
+  title: string;
+  description: string;
+};
+
+const GUARANTEES_TITLE: Record<Lang, string> = {
+  uk: "Наші гарантії",
+  ru: "Наши гарантии",
+};
+
+const GUARANTEES_FALLBACK: Record<Lang, GuaranteeContent[]> = {
+  uk: [
+    {
+      icon: "ShieldCheck",
+      title: "Ліцензія МВС України",
+      description:
+        "Офіційна ліцензія на охоронну діяльність — працюємо легально та під контролем держави.",
+    },
+    {
+      icon: "Radio",
+      title: "Власний цілодобовий пульт моніторингу",
+      description: "Пульт охорони працює 24/7 і миттєво реагує на будь-який сигнал тривоги.",
+    },
+    {
+      icon: "MapPin",
+      title: "GPS-контроль екіпажів",
+      description: "Місцезнаходження кожної мобільної групи відстежується в реальному часі.",
+    },
+    {
+      icon: "BadgeCheck",
+      title: "Контроль якості роботи операторів",
+      description:
+        "Регулярні перевірки та аудит роботи диспетчерів і охоронців для стабільно високого рівня сервісу.",
+    },
+  ],
+  ru: [
+    {
+      icon: "ShieldCheck",
+      title: "Лицензия МВД Украины",
+      description:
+        "Официальная лицензия на охранную деятельность — работаем легально и под контролем государства.",
+    },
+    {
+      icon: "Radio",
+      title: "Собственный круглосуточный пульт мониторинга",
+      description: "Пульт охраны работает 24/7 и мгновенно реагирует на любой сигнал тревоги.",
+    },
+    {
+      icon: "MapPin",
+      title: "GPS-контроль экипажей",
+      description: "Местоположение каждой мобильной группы отслеживается в реальном времени.",
+    },
+    {
+      icon: "BadgeCheck",
+      title: "Контроль качества работы операторов",
+      description:
+        "Регулярные проверки и аудит работы диспетчеров и охранников для стабильно высокого уровня сервиса.",
+    },
+  ],
+};
+
+export async function getGuaranteesContent(
+  lang: Lang
+): Promise<{ title: string; items: GuaranteeContent[] }> {
+  const fallback = { title: GUARANTEES_TITLE[lang], items: GUARANTEES_FALLBACK[lang] };
+  const data = await getGuarantees();
+  if (!data || !data.items || data.items.length === 0) return fallback;
+  return {
+    title: pick(data.title, lang) || fallback.title,
+    items: data.items.map((it) => ({
+      icon: it.icon || "ShieldCheck",
+      title: pick(it.title, lang),
+      description: pick(it.description, lang),
+    })),
+  };
 }
 
 // ---- about ----------------------------------------------------------------
