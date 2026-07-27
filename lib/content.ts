@@ -45,13 +45,19 @@ export async function currentLang(): Promise<Lang> {
 
 // ---- hero -----------------------------------------------------------------
 
-export type HeroContent = { title: string; subtitle: string; slides: string[] };
+export type HeroContent = {
+  title: string;
+  subtitle: string;
+  cta: string;
+  slides: string[];
+};
 
 export async function getHeroContent(lang: Lang): Promise<HeroContent> {
   const m = messages[lang].hero;
   const fallback: HeroContent = {
     title: m.title,
     subtitle: m.subtitle,
+    cta: m.cta,
     slides: [
       "/images/hero/hero1.jpg",
       "/images/hero/hero2.jpg",
@@ -67,6 +73,7 @@ export async function getHeroContent(lang: Lang): Promise<HeroContent> {
   return {
     title: pick(data.title, lang) || fallback.title,
     subtitle: pick(data.subtitle, lang) || fallback.subtitle,
+    cta: pick(data.cta, lang) || fallback.cta,
     slides: slides.length ? slides : fallback.slides,
   };
 }

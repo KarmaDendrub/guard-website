@@ -78,6 +78,7 @@ export type SiteSettings = {
 export type Hero = {
   title?: LocaleField;
   subtitle?: LocaleField;
+  cta?: LocaleField;
   slides?: (Img & { asset?: unknown })[] | null;
 } | null;
 

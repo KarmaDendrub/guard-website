@@ -77,7 +77,7 @@ export function Hero({ content }: { content: HeroContent }) {
           </p>
           <div className="mt-9 flex flex-col gap-4 sm:flex-row">
             <CallbackModal
-              triggerLabel={t("cta")}
+              triggerLabel={content.cta}
               variant="danger"
               size="lg"
               withIcon={false}

@@ -16,6 +16,7 @@ export const siteSettingsQuery = groq`*[_type == "siteSettings"][0]{
 export const heroQuery = groq`*[_type == "heroSection"][0]{
   title ${LOCALE},
   subtitle ${LOCALE},
+  cta ${LOCALE},
   "slides": slides[]{ ..., "url": asset->url }
 }`;
 

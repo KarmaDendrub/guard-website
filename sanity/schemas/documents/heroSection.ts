@@ -20,6 +20,11 @@ export const heroSection = defineType({
       type: "localeString",
     }),
     defineField({
+      name: "cta",
+      title: "Текст кнопки (CTA)",
+      type: "localeString",
+    }),
+    defineField({
       name: "slides",
       title: "Фонові фото (слайдшоу)",
       description: "Одне або декілька фото, що змінюються в банері.",
