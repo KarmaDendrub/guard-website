@@ -12,6 +12,20 @@ import { Button } from "@/components/ui/button";
 import { CallbackModal } from "@/components/callback-modal";
 import type { HeroContent } from "@/lib/content";
 
+// Some slides uploaded via Studio are old promo banners with text baked
+// directly into the photo (headlines, product labels) — those clash with
+// the HTML heading on narrow screens. Identified by the Sanity asset hash
+// embedded in the image URL, so this survives re-ordering/re-uploading.
+const BAKED_TEXT_HASHES = [
+  "40a7ee8c4fefdc67938f063d82cad1d177d804a0", // Ajax product infographic labels across the frame
+  "da8db17d075350c0a9e2122195726b5fd4496f50", // old banner with a full headline baked into the top
+  "fc11c5aa8d3df4a3afda940f86e559b01f25cef7", // gym photo with a baked-in slogan top-right
+];
+
+function hasBakedInText(src: string) {
+  return BAKED_TEXT_HASHES.some((hash) => src.includes(hash));
+}
+
 export function Hero({ content }: { content: HeroContent }) {
   const t = useTranslations("hero");
   const SLIDES = content.slides;
@@ -48,24 +62,32 @@ export function Hero({ content }: { content: HeroContent }) {
                 fill
                 priority={i === 0}
                 sizes="100vw"
-                className="object-cover"
+                className={cn(
+                  "object-cover",
+                  // Slides with text baked into the photo fight with the HTML
+                  // heading on mobile widths — mute them there; full clarity
+                  // returns from sm: up, where there's room for both.
+                  hasBakedInText(src) && "opacity-30 grayscale sm:opacity-100 sm:grayscale-0"
+                )}
               />
             </div>
           ))}
         </div>
       </div>
 
-      {/* Overlays — photos stay clean/uncolored; only a minimal darkening
-          strip behind the heading text for readability (max 15% opacity) */}
-      <div className="absolute inset-0 bg-gradient-to-r from-black/15 via-black/5 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent" />
+      {/* Overlays — darken consistently behind the text zone (left/bottom)
+          on every slide, so baked-in photo text and busy backgrounds never
+          fight the HTML heading, regardless of which slide is showing. */}
+      <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/35 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/35" />
       {/* subtle shield grid */}
       <div className="absolute inset-0 bg-shield-grid opacity-50" />
 
       {/* Content */}
       <div className="container-x relative flex min-h-[600px] flex-col justify-center py-20 lg:min-h-[88vh]">
         <div className="max-w-3xl animate-fade-in-up">
-          <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-gold-light">
+          <span className="mb-5 hidden items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-gold-light min-[400px]:inline-flex">
             <span className="h-2 w-2 animate-pulse rounded-full bg-gold" />
             24/7 · Дніпро
           </span>
