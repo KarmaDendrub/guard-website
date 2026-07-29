@@ -20,5 +20,10 @@ export const richTextComponents: PortableTextComponents = {
         {children}
       </ul>
     ),
+    number: ({ children }) => (
+      <ol className="mt-4 list-decimal space-y-2 pl-5 text-lg text-[#1a1a1a]">
+        {children}
+      </ol>
+    ),
   },
 };
