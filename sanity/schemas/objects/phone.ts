@@ -20,6 +20,13 @@ export const phone = defineType({
       description: "Тільки цифри з кодом країни, напр. +380567660717",
       validation: (r) => r.required(),
     }),
+    defineField({
+      name: "viber",
+      title: "Це номер Viber",
+      type: "boolean",
+      description: "Показує іконку Viber поруч із номером.",
+      initialValue: false,
+    }),
   ],
   preview: {
     select: { title: "display", subtitle: "tel" },

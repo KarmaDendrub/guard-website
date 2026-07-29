@@ -16,6 +16,7 @@ export const PHONES = [
   { display: "+38 (067) 632-19-91", tel: "+380676321991" },
   { display: "+38 (066) 235-74-19", tel: "+380662357419" },
   { display: "+38 (093) 750-27-84", tel: "+380937502784" },
+  { display: "+38 (063) 347-79-44", tel: "+380633477944", viber: true },
 ] as const;
 
 /** Primary header navigation, in the order the legacy site used. */

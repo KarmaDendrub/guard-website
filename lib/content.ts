@@ -267,6 +267,7 @@ export type ServiceDetailContent = {
   title: string;
   description: Blocks;
   image: string;
+  tiktokVideos: string[];
 };
 
 /** Look up a single service for its detail page, by the legacy lib `key`. */
@@ -276,7 +277,7 @@ export async function getServiceDetailContent(
 ): Promise<ServiceDetailContent | null> {
   const fb = ALL_SERVICES.find((s) => s.key === serviceKey);
   const fallback: ServiceDetailContent | null = fb
-    ? { title: fb.title, description: textToBlocks(fb.description), image: fb.image }
+    ? { title: fb.title, description: textToBlocks(fb.description), image: fb.image, tiktokVideos: [] }
     : null;
   // Sanity services were migrated with _id `service-${key}` and the same slug.
   const slug = fb ? fb.href.replace(/^\//, "") : serviceKey;
@@ -287,6 +288,7 @@ export async function getServiceDetailContent(
     title: pick(data.title, lang) || fallback?.title || "",
     description: blocks.length ? blocks : fallback?.description || [],
     image: imageUrl(data.image as never) || fallback?.image || "",
+    tiktokVideos: data.tiktokVideos ?? [],
   };
 }
 

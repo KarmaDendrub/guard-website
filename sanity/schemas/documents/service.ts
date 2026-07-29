@@ -49,6 +49,14 @@ export const service = defineType({
       options: { hotspot: true },
     }),
     defineField({
+      name: "tiktokVideos",
+      title: "TikTok відео",
+      type: "array",
+      of: [{ type: "url" }],
+      description:
+        "Посилання на TikTok-відео (напр. https://vt.tiktok.com/XXXXXXX/) — показуються в кінці опису послуги.",
+    }),
+    defineField({
       name: "inGrid",
       title: "Показувати в сітці послуг",
       type: "boolean",

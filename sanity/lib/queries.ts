@@ -7,7 +7,7 @@ export const siteSettingsQuery = groq`*[_type == "siteSettings"][0]{
   "logo": logo,
   companyName ${LOCALE},
   slogan ${LOCALE},
-  phones[]{ display, tel },
+  phones[]{ display, tel, viber },
   socials[]{ name, href, icon },
   paymentUrl,
   legacyUrl
@@ -49,7 +49,7 @@ export const allServicesQuery = groq`*[_type == "service"] | order(order asc){
 
 export const serviceBySlugQuery = groq`*[_type == "service" && slug.current == $slug][0]{
   _id, "slug": slug.current, icon,
-  title ${LOCALE}, description ${LOCALE},
+  title ${LOCALE}, description ${LOCALE}, tiktokVideos,
   "image": image{ ..., "url": asset->url }
 }`;
 

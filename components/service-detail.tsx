@@ -6,6 +6,7 @@ import { CheckCircle2, ArrowRight } from "lucide-react";
 import { SERVICES } from "@/lib/services";
 import { PageHeader } from "@/components/page-header";
 import { CtaBand } from "@/components/cta-band";
+import { TikTokVideos } from "@/components/tiktok-videos";
 import { richTextComponents } from "@/components/portable-text";
 import { currentLang, getServiceDetailContent } from "@/lib/content";
 
@@ -56,6 +57,7 @@ export async function ServiceDetail({ serviceKey }: { serviceKey: string }) {
                 </li>
               ))}
             </ul>
+            <TikTokVideos urls={service.tiktokVideos} />
           </div>
         </div>
       </section>

@@ -116,7 +116,11 @@ export function Footer({
                   href={`tel:${p.tel}`}
                   className="flex items-center gap-2 transition-colors hover:text-gold-dark"
                 >
-                  <Phone className="h-3.5 w-3.5 text-gold-dark" />
+                  {p.viber ? (
+                    <SocialIcon name="viber" className="h-3.5 w-3.5 text-[#7360f2]" />
+                  ) : (
+                    <Phone className="h-3.5 w-3.5 text-gold-dark" />
+                  )}
                   {p.display}
                 </a>
               </li>

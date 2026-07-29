@@ -63,7 +63,7 @@ async function fetchSanity<T>(
 
 // ---- typed shapes returned by the queries --------------------------------
 
-export type Phone = { display: string; tel: string };
+export type Phone = { display: string; tel: string; viber?: boolean | null };
 export type Social = { name: string; href: string; icon: string };
 
 export type SiteSettings = {
@@ -116,6 +116,7 @@ export type ServiceDoc = {
   title?: LocaleField;
   description?: LocaleBlockField;
   tagline?: LocaleField;
+  tiktokVideos?: string[] | null;
   image?: Img;
 };
 

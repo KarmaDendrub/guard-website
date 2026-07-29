@@ -3,6 +3,7 @@ import { StatsSection } from "@/components/sections/stats";
 import { GuaranteesSection } from "@/components/sections/guarantees";
 import { AboutSection } from "@/components/sections/about";
 import { ServicesSection } from "@/components/sections/services";
+import { TikTokPromoSection } from "@/components/sections/tiktok-promo";
 import { NewsSection } from "@/components/sections/news";
 import { InstallationsSection } from "@/components/sections/installations";
 import { ReviewsSection } from "@/components/sections/reviews";
@@ -22,6 +23,7 @@ export default async function HomePage() {
       <GuaranteesSection />
       <AboutSection />
       <ServicesSection />
+      <TikTokPromoSection />
       <NewsSection />
       <InstallationsSection />
       <ReviewsSection />

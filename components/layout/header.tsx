@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { PHONES as DEFAULT_PHONES } from "@/lib/site";
 import type { Phone as PhoneInfo } from "@/sanity/lib/api";
 import { Logo } from "./logo";
+import { SocialIcon } from "@/components/social-icon";
 
 import { CallbackModal } from "@/components/callback-modal";
 
@@ -63,8 +64,9 @@ export function Header({
                 <a
                   key={p.tel}
                   href={`tel:${p.tel}`}
-                  className="font-medium text-ink transition-colors hover:text-gold-dark"
+                  className="flex items-center gap-1.5 font-medium text-ink transition-colors hover:text-gold-dark"
                 >
+                  {p.viber && <SocialIcon name="viber" className="h-3.5 w-3.5 text-[#7360f2]" />}
                   {p.display}
                 </a>
               ))}
@@ -156,8 +158,9 @@ export function Header({
                 <a
                   key={p.tel}
                   href={`tel:${p.tel}`}
-                  className="text-sm font-medium text-ink hover:text-gold-dark"
+                  className="flex items-center gap-1.5 text-sm font-medium text-ink hover:text-gold-dark"
                 >
+                  {p.viber && <SocialIcon name="viber" className="h-3.5 w-3.5 text-[#7360f2]" />}
                   {p.display}
                 </a>
               ))}
