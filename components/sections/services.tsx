@@ -53,14 +53,14 @@ export async function ServicesSection() {
   const services = (await getServicesGridContent(lang)).slice(0, HOMEPAGE_LIMIT);
 
   return (
-    <section id="services" className="bg-[#0d1a35] py-16 sm:py-24">
+    <section id="services" className="bg-navy-dark py-16 sm:py-24">
       <div className="container-x">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-heading text-2xl font-extrabold text-white sm:text-3xl">
+          <h2 className="font-heading text-2xl font-extrabold text-ink sm:text-3xl">
             {t("title")}
           </h2>
           <div className="mx-auto mt-3 h-1 w-16 rounded-full bg-gold" />
-          <p className="mt-4 text-base text-white/70">{t("subtitle")}</p>
+          <p className="mt-4 text-base text-ink/70">{t("subtitle")}</p>
         </div>
 
         <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -70,16 +70,16 @@ export async function ServicesSection() {
               <Link
                 key={service.key}
                 href={service.href}
-                className="group flex flex-col items-center rounded-2xl border border-gold/20 bg-white/5 p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-gold/40 hover:bg-white/10"
+                className="group flex flex-col items-center rounded-2xl border border-black/10 bg-white p-6 text-center shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover"
               >
-                <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-gold/15 text-gold">
+                <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl border border-gold/20 bg-white text-gold-dark shadow-sm">
                   <Icon className="h-7 w-7" />
                 </span>
-                <h3 className="font-heading text-base font-bold text-white">
+                <h3 className="font-heading text-base font-bold text-ink">
                   {service.title}
                 </h3>
-                <p className="mt-2 flex-1 text-sm text-white/70">{service.tagline}</p>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-gold transition-transform group-hover:translate-x-1">
+                <p className="mt-2 flex-1 text-sm text-ink/70">{service.tagline}</p>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-gold-dark transition-transform group-hover:translate-x-1">
                   <ArrowRight className="h-4 w-4" />
                 </span>
               </Link>

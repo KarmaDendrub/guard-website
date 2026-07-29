@@ -21,12 +21,21 @@ if (!projectId || !dataset || !token) {
 
 const client = createClient({ projectId, dataset, token, apiVersion: "2024-01-01", useCdn: false });
 
+// Canonical tiktok.com/@user/video/ID URLs — resolved from the original
+// vt.tiktok.com short links via redirect-follow, since embed.js sometimes
+// fails to resolve short links inside the blockquote `cite` attribute.
 const TIKTOK_VIDEOS = {
-  "service-video": ["https://vt.tiktok.com/ZS41g4y2X/"],
-  "service-ajax": ["https://vt.tiktok.com/ZS41paQg7/", "https://vt.tiktok.com/ZS41sLMq9/"],
-  "service-grupy": ["https://vt.tiktok.com/ZS41p6Vaq/", "https://vt.tiktok.com/ZS41svFLR/"],
-  "service-fizychna": ["https://vt.tiktok.com/ZS41pwp26/"],
-  "service-pult": ["https://vt.tiktok.com/ZS41G33SY/"],
+  "service-video": ["https://www.tiktok.com/@guard.dnipro/video/7648971570811096328"],
+  "service-ajax": [
+    "https://www.tiktok.com/@guard.dnipro/video/7638551988250103047",
+    "https://www.tiktok.com/@guard.dnipro/video/7517613727353556229",
+  ],
+  "service-grupy": [
+    "https://www.tiktok.com/@guard.dnipro/video/7635951494369529095",
+    "https://www.tiktok.com/@guard.dnipro/video/7519394946411941126",
+  ],
+  "service-fizychna": ["https://www.tiktok.com/@guard.dnipro/video/7515346463841439032"],
+  "service-pult": ["https://www.tiktok.com/@guard.dnipro/video/7428620181464780038"],
 };
 
 async function run() {

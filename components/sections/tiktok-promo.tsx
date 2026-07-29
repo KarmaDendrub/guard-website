@@ -1,6 +1,6 @@
 import { TikTokEmbed } from "@/components/tiktok-embed";
 
-const HOMEPAGE_TIKTOK_URL = "https://vt.tiktok.com/ZS41sCtwY/";
+const HOMEPAGE_TIKTOK_URL = "https://www.tiktok.com/@guard.dnipro/video/7459440582046403845";
 
 export function TikTokPromoSection() {
   return (
