@@ -12,6 +12,8 @@ const ORIGINS = [
   "https://guard.ua",
   "https://www.guard.ua",
   "https://guard-website.vercel.app",
+  "http://new.guard.ua",
+  "https://new.guard.ua",
 ];
 
 const existing = await fetch(`${base}/cors`, { headers }).then((r) => r.json());
