@@ -10,6 +10,14 @@ const nextConfig = {
     // Images uploaded to Sanity are served from its CDN.
     remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io" }],
   },
+  // The cPanel/CloudLinux hosting account reports the host's full CPU count
+  // via os.cpus(), but its actual LVE resource slice is much smaller. Left
+  // at the default, Next.js spawns a build worker per reported CPU and hits
+  // the account's process/thread ceiling (pthread_create: EAGAIN).
+  experimental: {
+    cpus: 1,
+    workerThreads: false,
+  },
 };
 
 export default withNextIntl(nextConfig);
