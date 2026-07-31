@@ -75,12 +75,13 @@ export function Hero({ content }: { content: HeroContent }) {
         </div>
       </div>
 
-      {/* Overlays — darken consistently behind the text zone (left/bottom)
-          on every slide, so baked-in photo text and busy backgrounds never
-          fight the HTML heading, regardless of which slide is showing. */}
-      <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/35 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/35" />
+      {/* Overlays — shading concentrated behind the text column (left side,
+          full height) so baked-in photo text and busy backgrounds never
+          fight the HTML heading, while the right side of the photo stays
+          visible on wider screens. A thin bottom band keeps the slide
+          controls legible regardless of how bright the photo is there. */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(0,0,0,0.75)_0%,rgba(0,0,0,0.5)_55%,rgba(0,0,0,0.2)_85%,transparent_100%)] lg:bg-[linear-gradient(to_right,rgba(0,0,0,0.72)_0%,rgba(0,0,0,0.4)_35%,transparent_62%)]" />
+      <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/60 to-transparent" />
       {/* subtle shield grid */}
       <div className="absolute inset-0 bg-shield-grid opacity-50" />
 
