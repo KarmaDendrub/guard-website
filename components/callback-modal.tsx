@@ -12,6 +12,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Button, type ButtonProps } from "@/components/ui/button";
+import { pushToDataLayer } from "@/lib/analytics";
 
 type CallbackModalProps = {
   /** Trigger button label; defaults to the i18n "header.callback" string. */
@@ -38,6 +39,7 @@ export function CallbackModal({
     e.preventDefault();
     // No backend yet — simulate a successful request.
     setSubmitted(true);
+    pushToDataLayer({ event: "form_submit", form_name: "callback_request" });
     setTimeout(() => {
       setOpen(false);
       // reset after the close animation
