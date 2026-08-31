@@ -45,7 +45,7 @@ export const promo = defineType({
     defineField({
       name: "contactName",
       title: "Контактна особа / посада",
-      description: 'Напр. «Керівник департаменту фізичної охорони, Анатолій Іванович».',
+      description: 'Напр. «З питань акції звертатись».',
       type: "localeString",
     }),
     defineField({
