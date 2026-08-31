@@ -17,6 +17,7 @@ import {
   worksListQuery,
   workBySlugQuery,
   licensesQuery,
+  promosQuery,
 } from "./queries";
 
 /** Revalidate cached content this often (seconds). Edits appear within ~1 min. */
@@ -166,6 +167,16 @@ export type LicenseDoc = {
   image?: Img;
 };
 
+export type PromoDoc = {
+  _id: string;
+  icon?: string | null;
+  title?: LocaleField;
+  text?: LocaleField;
+  badge?: LocaleField;
+  contactName?: LocaleField;
+  contactPhone?: Phone | null;
+};
+
 // ---- fetchers ------------------------------------------------------------
 
 export const getSiteSettings = () => fetchSanity<SiteSettings>(siteSettingsQuery);
@@ -186,6 +197,7 @@ export const getWorksList = () => fetchSanity<WorkDoc[]>(worksListQuery);
 export const getWorkBySlug = (slug: string) =>
   fetchSanity<WorkDoc | null>(workBySlugQuery, { slug });
 export const getLicenses = () => fetchSanity<LicenseDoc[]>(licensesQuery);
+export const getPromos = () => fetchSanity<PromoDoc[]>(promosQuery);
 
 /** Resolve a Sanity image object to a URL (or null). */
 export function imageUrl(source: { asset?: unknown } | null | undefined) {

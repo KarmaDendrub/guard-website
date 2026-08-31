@@ -95,3 +95,9 @@ export const licensesQuery = groq`*[_type == "license"] | order(order asc){
   _id, title ${LOCALE}, issuedBy ${LOCALE}, validity ${LOCALE},
   "image": image{ ..., "url": asset->url }
 }`;
+
+export const promosQuery = groq`*[_type == "promo" && active != false] | order(order asc){
+  _id, icon,
+  title ${LOCALE}, text ${LOCALE}, badge ${LOCALE},
+  contactName ${LOCALE}, contactPhone{ display, tel, viber }
+}`;

@@ -27,6 +27,7 @@ import {
   getWorksList,
   getWorkBySlug,
   getLicenses,
+  getPromos,
   pick,
   pickBlocks,
   imageUrl,
@@ -468,5 +469,48 @@ export async function getLicensesContent(lang: Lang): Promise<LicenseContent[]> 
     issuedBy: pick(l.issuedBy, lang),
     validity: pick(l.validity, lang),
     image: imageUrl(l.image as never) || "",
+  }));
+}
+
+// ---- promos (Акції) ---------------------------------------------------
+
+export type PromoContent = {
+  icon: string;
+  title: string;
+  text: string;
+  badge: string;
+  contactName: string;
+  contactPhone: Phone | null;
+};
+
+const PROMOS_FALLBACK: PromoContent[] = [
+  {
+    icon: "Percent",
+    title: "Стартовий набір AJAX + монтаж у Дніпрі — 14 999 грн замість 19 000 грн",
+    text: "Комплект бездротової сигналізації AJAX з монтажем у Дніпрі за спеціальною ціною при укладенні договору на пультову охорону.",
+    badge: "Хіт",
+    contactName: "",
+    contactPhone: null,
+  },
+  {
+    icon: "Tag",
+    title: "Знижка 20% на комплекс «Відео + Сигналізація»",
+    text: "Замовляйте відеоспостереження разом з охоронною сигналізацією та економте на комплексному рішенні безпеки.",
+    badge: "Вигідно",
+    contactName: "",
+    contactPhone: null,
+  },
+];
+
+export async function getPromosContent(lang: Lang): Promise<PromoContent[]> {
+  const data = await getPromos();
+  if (!data || data.length === 0) return PROMOS_FALLBACK;
+  return data.map((p) => ({
+    icon: p.icon || "Tag",
+    title: pick(p.title, lang),
+    text: pick(p.text, lang),
+    badge: pick(p.badge, lang),
+    contactName: pick(p.contactName, lang),
+    contactPhone: p.contactPhone ?? null,
   }));
 }

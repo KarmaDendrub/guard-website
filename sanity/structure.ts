@@ -21,6 +21,7 @@ export const structure: StructureResolver = (S) =>
           .child(S.document().schemaType(type).documentId(type))
       ),
       S.divider(),
+      S.documentTypeListItem("promo").title("Акції"),
       S.documentTypeListItem("service").title("Послуги"),
       S.documentTypeListItem("work").title("Монтажні роботи"),
       S.documentTypeListItem("newsPost").title("Новини"),
@@ -31,7 +32,7 @@ export const structure: StructureResolver = (S) =>
       ...S.documentTypeListItems().filter(
         (item) =>
           !SINGLETON_TYPES.has(item.getId() ?? "") &&
-          !["service", "work", "newsPost", "license", "statistic", "photoGallery"].includes(
+          !["promo", "service", "work", "newsPost", "license", "statistic", "photoGallery"].includes(
             item.getId() ?? ""
           )
       ),

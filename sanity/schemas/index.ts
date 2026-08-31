@@ -19,6 +19,7 @@ import { contactInfo } from "./documents/contactInfo";
 import { newsPost } from "./documents/newsPost";
 import { work } from "./documents/work";
 import { license } from "./documents/license";
+import { promo } from "./documents/promo";
 
 export const schemaTypes: SchemaTypeDefinition[] = [
   // objects
@@ -39,4 +40,5 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   newsPost,
   work,
   license,
+  promo,
 ];
