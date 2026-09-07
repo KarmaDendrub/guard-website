@@ -40,7 +40,7 @@ export function CallbackModal({
     // No backend yet — simulate a successful request.
     setSubmitted(true);
     pushToDataLayer({ event: "form_submit", form_name: "callback_request" });
-    (window as any).gtag?.("event", "conversion", {
+    window.gtag?.("event", "conversion", {
       send_to: "AW-958841623/EpqXCPaXmescEJeGm8kD",
     });
     setTimeout(() => {

@@ -17,6 +17,7 @@ jobs:
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           script: |
+            set -e
             source /home/guardua/nodevenv/guard-website/20/bin/activate
             cd /home/guardua/guard-website
             git pull origin main
