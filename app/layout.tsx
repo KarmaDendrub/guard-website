@@ -68,6 +68,14 @@ export default async function RootLayout({
           })(window,document,'script','dataLayer','GTM-KF6Z2DRC');`}
         </Script>
         {/* End Google Tag Manager */}
+        <Script src="https://www.googletagmanager.com/gtag/js?id=AW-958841623" strategy="afterInteractive" />
+        <Script id="gtag-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-ZM3S4J87N0');
+          gtag('config', 'AW-958841623');`}
+        </Script>
       </head>
       <body className={`${sans.variable} ${heading.variable} font-sans antialiased`}>
         {/* Google Tag Manager (noscript) */}
