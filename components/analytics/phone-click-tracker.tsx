@@ -13,9 +13,6 @@ export function PhoneClickTracker() {
         event: "phone_click",
         phone_number: link.href.replace("tel:", ""),
       });
-      (window as any).gtag?.("event", "conversion", {
-        send_to: "AW-958841623/aTAoCNGDwewcEJeGm8kD",
-      });
     }
     document.addEventListener("click", handleClick);
     return () => document.removeEventListener("click", handleClick);
