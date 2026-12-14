@@ -17,7 +17,13 @@ const BENEFITS = [
   "Індивідуальні умови та гнучкі тарифи для кожного клієнта",
 ];
 
-export async function ServiceDetail({ serviceKey }: { serviceKey: string }) {
+export async function ServiceDetail({
+  serviceKey,
+  afterHeader,
+}: {
+  serviceKey: string;
+  afterHeader?: React.ReactNode;
+}) {
   const lang = await currentLang();
   const service = await getServiceDetailContent(serviceKey, lang);
   if (!service) notFound();
@@ -27,6 +33,8 @@ export async function ServiceDetail({ serviceKey }: { serviceKey: string }) {
   return (
     <>
       <PageHeader title={service.title} breadcrumb={service.title} />
+
+      {afterHeader}
 
       <section className="bg-white py-16 sm:py-20">
         <div className="container-x grid items-start gap-10 lg:grid-cols-2 lg:gap-14">

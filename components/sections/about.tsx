@@ -19,7 +19,7 @@ export async function AboutSection() {
           <div className="mt-3 h-1 w-20 rounded-full bg-gold" />
           <p className="mt-6 text-xl leading-relaxed text-[#1a1a1a]">{about.text}</p>
           <Button asChild variant="default" size="lg" className="mt-8">
-            <Link href="/mobilni-grupy">
+            <Link href="/mobilni-grupy#map">
               <MapPin />
               {about.cta}
             </Link>
